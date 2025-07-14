@@ -1,0 +1,13 @@
+custom.module.hello_page_link:
+  title: "Hello Page"
+  description: "A custom page that says hello."
+  route_name: "custom_module.hello_page_route"
+  menu_name: main
+  weight: 1
+
+custom_module.admin_settings:
+  title: "Custom Module Settings"
+  description: "Configure the settings for the Custom Module."
+  route_name: "custom_module.custom_module.admin_settings"
+  menu_name: main
+  weight: 10

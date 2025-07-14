@@ -5,3 +5,4 @@ core_version_requirement: ^8 || ^9 || ^10 || ^11
 package: Building Custom Modules
 dependencies:
   - drupal:node
+configure: custom_module.admin_settings

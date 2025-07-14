@@ -1,0 +1,7 @@
+custom_module.hello_page_route:
+  path: "/hello"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\HelloPage::content'
+    _title: "Hello Page"
+  requirements:
+    _permission: "custom_module.hello_page_permission"

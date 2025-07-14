@@ -1,0 +1,4 @@
+name: module4tasks
+recipe: drupal11
+config:
+  webroot: web

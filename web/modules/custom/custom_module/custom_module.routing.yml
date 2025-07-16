@@ -13,3 +13,21 @@ custom_module.custom_module.admin_settings:
     _title: "Custom Module Config Form"
   requirements:
     _permission: "administer site configuration"
+
+custom_module.custom_page_route:
+  path: "/custom-page"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\CustomPage::content'
+    _title: "Routing task Custom Page"
+  requirements:
+    _custom_access: "custom_module.custom_access_check_service::access"
+    _role: "administrator + content_editor"
+    _permission: "custom_module.custom_page_permission"
+
+custom_module.dynamic_routing_page:
+  path: "/campaign/value/{dynamic_value}"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\DynamicRoute::content'
+    _title: "Dynamic Routing Page"
+  requirements:
+    _permission: "access content"

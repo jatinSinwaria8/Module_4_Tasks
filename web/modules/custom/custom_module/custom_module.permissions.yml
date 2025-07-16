@@ -2,3 +2,8 @@ custom_module.hello_page_permission:
   title: "Access Hello Page"
   description: "Permission to access the Hello Page."
   restrict access: true
+
+custom_module.custom_page_permission:
+  title: "Access Custom Page"
+  description: "Permission to access the Custom Page."
+  restrict access: true

@@ -1,0 +1,25 @@
+uuid: 57f7e45e-8375-4e78-bfe0-bf55eaf52270
+langcode: en
+status: true
+dependencies:
+  module:
+    - custom_module
+    - system
+  theme:
+    - olivero
+id: olivero_user_hello_block
+theme: olivero
+region: content_above
+weight: 0
+provider: null
+plugin: custom_module_user_hello_block
+settings:
+  id: custom_module_user_hello_block
+  label: user_hello_block
+  label_display: '0'
+  provider: custom_module
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /custom-welcome-page

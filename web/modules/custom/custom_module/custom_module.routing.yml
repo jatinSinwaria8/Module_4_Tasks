@@ -31,3 +31,11 @@ custom_module.dynamic_routing_page:
     _title: "Dynamic Routing Page"
   requirements:
     _permission: "access content"
+
+custom_module.custom_welcome_page:
+  path: "/custom-welcome-page"
+  defaults:
+    _title: "Custom Welcome Page"
+    _controller: '\Drupal\custom_module\Controller\CustomWelcomePage'
+  requirements:
+    _permission: "access content"

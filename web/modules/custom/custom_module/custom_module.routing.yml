@@ -1,0 +1,41 @@
+custom_module.hello_page_route:
+  path: "/hello"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\HelloPage::content'
+    _title: "Hello Page"
+  requirements:
+    _permission: "custom_module.hello_page_permission"
+
+custom_module.custom_module.admin_settings:
+  path: "/admin/config/custom-module/first-config"
+  defaults:
+    _form: '\Drupal\custom_module\Form\FirstConfigForm'
+    _title: "Custom Module Config Form"
+  requirements:
+    _permission: "administer site configuration"
+
+custom_module.custom_page_route:
+  path: "/custom-page"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\CustomPage::content'
+    _title: "Routing task Custom Page"
+  requirements:
+    _custom_access: "custom_module.custom_access_check_service::access"
+    _role: "administrator + content_editor"
+    _permission: "custom_module.custom_page_permission"
+
+custom_module.dynamic_routing_page:
+  path: "/campaign/value/{dynamic_value}"
+  defaults:
+    _controller: '\Drupal\custom_module\Controller\DynamicRoute::content'
+    _title: "Dynamic Routing Page"
+  requirements:
+    _permission: "access content"
+
+custom_module.custom_welcome_page:
+  path: "/custom-welcome-page"
+  defaults:
+    _title: "Custom Welcome Page"
+    _controller: '\Drupal\custom_module\Controller\CustomWelcomePage'
+  requirements:
+    _permission: "access content"

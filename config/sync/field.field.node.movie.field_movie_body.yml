@@ -1,0 +1,22 @@
+uuid: d05f8348-c5f7-4e3c-803a-b3fb619e0f30
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_movie_body
+    - node.type.movie
+  module:
+    - text
+id: node.movie.field_movie_body
+field_name: field_movie_body
+entity_type: node
+bundle: movie
+label: 'Movie Description'
+description: 'A detailed description of the movie.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,2 +1,9 @@
 administer award_winning_movies:
   title: 'Administer award winning movies'
+
+movie_budget:
+  title: 'Administrate movie budget'
+  description: 'Manage the budget settings for movies.'
+  roles:
+    - 'administrator'
+    - 'content_editor'

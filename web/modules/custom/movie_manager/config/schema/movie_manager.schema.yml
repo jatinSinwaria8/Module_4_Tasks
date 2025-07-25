@@ -22,3 +22,12 @@ movie_manager.award_winning_movies.*:
     year:
       type: integer
       label: 'Year'
+
+# Schema for the configuration files of the movie_manager module.
+movie_manager.settings:
+  type: config_object
+  label: 'movie_manager settings'
+  mapping:
+    budget_amount:
+      type: number
+      label: 'Budget Amount'

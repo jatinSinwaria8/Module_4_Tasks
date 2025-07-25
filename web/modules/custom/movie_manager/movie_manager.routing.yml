@@ -29,3 +29,11 @@ entity.award_winning_movies.delete_form:
     _title: 'Delete an award winning movies'
   requirements:
     _permission: 'administer award_winning_movies'
+
+movie_manager.budget:
+  path: '/admin/budget'
+  defaults:
+    _title: 'Set movie budget'
+    _form: 'Drupal\movie_manager\Form\BudgetForm'
+  requirements:
+    _permission: 'movie_budget'

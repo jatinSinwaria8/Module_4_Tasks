@@ -10,6 +10,7 @@ dependencies:
     - comment
     - contextual
     - file
+    - movie_manager
     - node
     - path
     - system
@@ -41,6 +42,7 @@ permissions:
   - 'edit own comments'
   - 'edit own page content'
   - 'edit terms in tags'
+  - movie_budget
   - 'revert all revisions'
   - 'view all revisions'
   - 'view own unpublished content'

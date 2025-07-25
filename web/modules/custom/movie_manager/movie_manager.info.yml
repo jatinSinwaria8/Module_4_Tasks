@@ -1,0 +1,5 @@
+name: 'movie_manager'
+type: module
+description: 'Module developed to manage movie items'
+package: Movie
+core_version_requirement: ^10 || ^11

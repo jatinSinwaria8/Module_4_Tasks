@@ -1,0 +1,19 @@
+uuid: 14e84cec-5f36-463d-a9e8-c981b050eb01
+langcode: en
+status: true
+dependencies:
+  module:
+    - custom_module
+    - node
+id: node.field_color
+field_name: field_color
+entity_type: node
+type: custom_module_color
+settings: {  }
+module: custom_module
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

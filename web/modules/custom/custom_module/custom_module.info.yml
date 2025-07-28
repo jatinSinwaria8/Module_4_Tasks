@@ -1,0 +1,8 @@
+name: Custom Module
+type: module
+description: "A custom module for all tasks of Module 4."
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+package: Building Custom Modules
+dependencies:
+  - drupal:node
+configure: custom_module.admin_settings

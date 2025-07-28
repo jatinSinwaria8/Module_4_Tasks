@@ -1,0 +1,9 @@
+uuid: 76018127-bc7f-4da9-b3ee-08b6a0480fbf
+langcode: en
+status: true
+dependencies: {  }
+id: oscar_best_picture_2019
+label: 'Oscar (Best Picture 2019)'
+award_name: Oscar
+movie: 5
+year: 2019

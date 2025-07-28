@@ -1,0 +1,14 @@
+entity.award_winning_movies.overview:
+  title: Award winning moviess
+  parent: system.admin_structure
+  description: 'List of award winning moviess to extend site functionality.'
+  route_name: entity.award_winning_movies.collection
+
+movie_manager.budget:
+  title: Set movie budget
+  description: Adjust movie budget
+  route_name: movie_manager.budget
+  weight: 6
+  parent: system.admin
+  route_parameters:
+    _permission: 'movie_budget'

@@ -1,0 +1,11 @@
+services:
+  custom_module.alter_custom_page_route_service:
+    class: Drupal\custom_module\Routing\AlterCustomRoute
+    tags:
+      - { name: event_subscriber }
+
+  custom_module.custom_access_check_service:
+    class: Drupal\custom_module\Access\CustomAccessCheckService
+    arguments: ["@current_user"]
+    tags:
+      - { name: access_check, applies_to: _custom_access }

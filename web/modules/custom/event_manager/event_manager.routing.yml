@@ -1,0 +1,15 @@
+event_manager.events_dashboard:
+  path: '/events-dashboard'
+  defaults:
+    _title: 'Events Dashboard'
+    _controller: '\Drupal\event_manager\Controller\EventsDashboardController'
+  requirements:
+    _permission: 'access content'
+
+event_manager.taxonomy_look_up:
+  path: '/taxonomy-look-up'
+  defaults:
+    _title: 'Taxonomy Look Up'
+    _form: 'Drupal\event_manager\Form\TaxonomyLookUpForm'
+  requirements:
+    _permission: 'access content'

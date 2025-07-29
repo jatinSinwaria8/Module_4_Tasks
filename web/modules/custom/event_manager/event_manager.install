@@ -1,0 +1,101 @@
+<?php
+
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\node\Entity\NodeType;
+use Drupal\field\Entity\FieldConfig;
+
+/**
+ * @file
+ * Install, update and uninstall functions for the event_manager module.
+ */
+
+function event_manager_install()
+{
+  if (NodeType::load('event')) {
+    return;
+  }
+
+  $type = array(
+    'type' => 'events',
+    'name' => 'Events',
+    'base' => 'node_content',
+    'description' => 'A content type for managing events.',
+    'help' => 'Use this content type to create and manage events.',
+  );
+
+  NodeType::create($type)->save();
+
+  if (!FieldStorageConfig::loadByName('node', 'field_event_type')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_event_type',
+      'entity_type' => 'node',
+      'type' => 'list_string',
+      'settings' => [
+        'allowed_values' => [
+          'conference' => 'Conference',
+          'webinar' => 'Webinar',
+          'meetup' => 'Meetup',
+        ],
+      ],
+      'cardinality' => 1,
+      'translatable' => TRUE,
+    ])->save();
+  }
+
+  if (!FieldConfig::loadByName('node', 'events', 'field_event_type')) {
+    FieldConfig::create([
+      'field_name' => 'field_event_type',
+      'entity_type' => 'node',
+      'bundle' => 'events',
+      'label' => 'Event Type',
+      'required' => TRUE,
+    ])->save();
+  }
+
+  if (!FieldStorageConfig::loadByName('node', 'field_event_date')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_event_date',
+      'entity_type' => 'node',
+      'type' => 'datetime',
+      'cardinality' => 1,
+      'settings' => [
+        'datetime_type' => 'date',
+      ],
+    ])->save();
+  }
+
+  if (!FieldConfig::loadByName('node', 'events', 'field_event_date')) {
+    FieldConfig::create([
+      'field_name' => 'field_event_date',
+      'entity_type' => 'node',
+      'bundle' => 'events',
+      'label' => 'Event Date',
+      'required' => TRUE,
+      'settings' => [
+        'display_label' => TRUE,
+      ],
+    ])->save();
+  }
+
+  if (!FieldStorageConfig::loadByName('node', 'field_event_details')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_event_details',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+      'translatable' => TRUE,
+    ])->save();
+  }
+
+  if (!FieldConfig::loadByName('node', 'events', 'field_event_details')) {
+    FieldConfig::create([
+      'field_name' => 'field_event_details',
+      'entity_type' => 'node',
+      'bundle' => 'events',
+      'label' => 'Event Details',
+      'required' => FALSE,
+    ])->save();
+  }
+
+
+}

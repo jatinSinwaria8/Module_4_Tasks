@@ -1,0 +1,147 @@
+<?php
+
+use Drupal\node\Entity\NodeType;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+
+
+/**
+ * @file
+ * Install, update and uninstall functions for the movie_manager module.
+ */
+
+// install hook to create a bundle of node type
+function movie_manager_install()
+{
+  if (!NodeType::load('movie')) {
+    NodeType::create([
+      'type' => 'movie',
+      'name' => 'Movie',
+      'description' => 'A content type for managing movies.',
+      'base' => 'node_content',
+      'new_revision' => TRUE,
+      'display_submitted' => TRUE,
+    ])->save();
+  }
+
+  // title field creation
+  if (!FieldStorageConfig::loadByName('node', 'field_movie_title')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_movie_title',
+      'entity_type' => 'node',
+      'type' => 'string',
+      'cardinality' => 1,
+      'settings' => [
+        'max_length' => 255,
+      ],
+    ])->save();
+  }
+
+  // Field configuration for title
+  if (!FieldConfig::loadByName('node', 'movie', 'field_movie_title')) {
+    FieldConfig::create([
+      'field_name' => 'field_movie_title',
+      'entity_type' => 'node',
+      'bundle' => 'movie',
+      'label' => 'Movie Title',
+      'description' => 'The title of the movie.',
+      'required' => TRUE,
+      'settings' => [
+        'max_length' => 255,
+      ],
+    ])->save();
+  }
+
+  // body field creation
+  if (!FieldStorageConfig::loadByName('node', 'field_movie_body')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_movie_body',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+      'settings' => [
+        'max_length' => 10000,
+      ],
+    ])->save();
+  }
+
+  // Field configuration for body
+  if (!FieldConfig::loadByName('node', 'movie', 'field_movie_body')) {
+    FieldConfig::create([
+      'field_name' => 'field_movie_body',
+      'entity_type' => 'node',
+      'bundle' => 'movie',
+      'label' => 'Movie Description',
+      'description' => 'A detailed description of the movie.',
+      'required' => FALSE,
+      'settings' => [
+        'max_length' => 10000,
+      ],
+    ])->save();
+  }
+
+  // movie price field
+  if (!FieldStorageConfig::loadByName('node', 'field_movie_price')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_movie_price',
+      'entity_type' => 'node',
+      'type' => 'decimal',
+      'cardinality' => 1,
+      'settings' => [
+        'precision' => 10,
+        'scale' => 2,
+      ],
+    ])->save();
+  }
+
+  // Field configuration for movie price
+  if (!FieldConfig::loadByName('node', 'movie', 'field_movie_price')) {
+    FieldConfig::create([
+      'field_name' => 'field_movie_price',
+      'entity_type' => 'node',
+      'bundle' => 'movie',
+      'label' => 'Movie Price',
+      'description' => 'The price of the movie.',
+      'prefix' => 'Rs ',
+      'required' => FALSE,
+      'settings' => [
+        'precision' => 10,
+        'scale' => 2,
+      ],
+    ])->save();
+  }
+
+  // movie image field
+  if (!FieldStorageConfig::loadByName('node', 'field_movie_image')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_movie_image',
+      'entity_type' => 'node',
+      'type' => 'image',
+      'cardinality' => 1,
+      'settings' => [
+        'file_directory' => 'movies/images',
+        'max_filesize' => 10485760, // 10 MB
+        'uri_scheme' => 'public',
+      ],
+    ])->save();
+  }
+
+  // Field configuration for movie image
+  if (!FieldConfig::loadByName('node', 'movie', 'field_movie_image')) {
+    FieldConfig::create([
+      'field_name' => 'field_movie_image',
+      'entity_type' => 'node',
+      'bundle' => 'movie',
+      'label' => 'Movie Image',
+      'description' => 'An image representing the movie.',
+      'required' => FALSE,
+      'settings' => [
+        'file_directory' => 'movies/images',
+        'max_filesize' => 10485760, // 10 MB
+        'uri_scheme' => 'public',
+      ],
+    ])->save();
+  }
+
+
+}

@@ -1,0 +1,47 @@
+uuid: dcba0503-e35d-44ce-8e67-edded72d0116
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.venue.field_capacity
+    - field.field.node.venue.field_event_name
+    - field.field.node.venue.field_location
+    - node.type.venue
+  module:
+    - user
+id: node.venue.default
+targetEntityType: node
+bundle: venue
+mode: default
+content:
+  field_capacity:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_event_name:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_location:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

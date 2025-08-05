@@ -1,0 +1,48 @@
+uuid: 0f2d8775-0511-4495-a68e-88cd645c3420
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.events.field_event_date
+    - field.field.node.events.field_event_details
+    - field.field.node.events.field_event_type
+    - node.type.events
+  module:
+    - datetime
+    - options
+    - text
+    - user
+id: node.events.default
+targetEntityType: node
+bundle: events
+mode: default
+content:
+  field_event_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_event_details:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_event_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,11 @@
+uuid: 35bb6685-5f9f-40e4-af1f-a0f6033098cb
+langcode: en
+status: true
+dependencies: {  }
+name: Events
+type: events
+description: 'A content type for managing events.'
+help: 'Use this content type to create and manage events.'
+new_revision: true
+preview_mode: 1
+display_submitted: true

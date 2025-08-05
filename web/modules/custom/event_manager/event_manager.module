@@ -1,6 +1,16 @@
 <?php
 
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\ViewExecutable;
+
 /**
  * @file
  * Primary module hooks for event_manager module.
  */
+
+function event_manager_views_query_alter(ViewExecutable $view, QueryPluginBase $query)
+{
+  if ($view->id() === 'event_listing') {
+    $query->addOrderBy('node__field_event_date', 'field_event_date_value', 'DESC');
+  }
+}

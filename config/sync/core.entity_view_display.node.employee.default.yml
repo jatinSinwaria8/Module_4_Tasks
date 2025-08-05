@@ -1,0 +1,28 @@
+uuid: 64b43326-a48c-405e-a83f-6049a3b3ba93
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.employee.field_designation
+    - node.type.employee
+  module:
+    - user
+id: node.employee.default
+targetEntityType: node
+bundle: employee
+mode: default
+content:
+  field_designation:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

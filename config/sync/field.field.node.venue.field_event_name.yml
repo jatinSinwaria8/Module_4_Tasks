@@ -1,0 +1,29 @@
+uuid: c3e7b2ed-e13b-41d4-b63c-adeaf1642f2d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_name
+    - node.type.events
+    - node.type.venue
+id: node.venue.field_event_name
+field_name: field_event_name
+entity_type: node
+bundle: venue
+label: 'Event Name'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      events: events
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

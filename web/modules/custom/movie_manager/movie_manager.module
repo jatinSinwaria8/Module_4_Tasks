@@ -1,0 +1,35 @@
+<?php
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Render\Markup;
+
+
+/**
+ * @file
+ * Primary module hooks for movie_manager module.
+ */
+function movie_manager_node_view(array &$build, \Drupal\Core\Entity\EntityInterface $entity, \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display, $view_mode)
+{
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'movie') {
+
+    $budget = \Drupal::config('movie_manager.settings')->get('budget_amount');
+
+    $price = $entity->get('field_movie_price')->value;
+
+    if ($price > $budget) {
+      $message = 'This movie is over budget.';
+    } else if ($price < $budget) {
+      $message = 'This movie is under budget.';
+    } else {
+      $message = 'This movie is exactly at the budget limit.';
+    }
+
+    $build = [
+      'movie_budget_message' => [
+        '#markup' => Markup::create('<strong>' . $message . '</strong>'),
+      ]
+    ] + $build;
+
+  }
+}

@@ -1,0 +1,33 @@
+movie_manager.award_winning_movies.*:
+  type: config_entity
+  label: Award Winning Movies
+  mapping:
+    id:
+      type: string
+      label: ID
+    label:
+      type: label
+      label: Label
+    uuid:
+      type: string
+    description:
+      type: string
+      label: Description
+    award_name:
+      type: string
+      label: 'Award Name'
+    movie:
+      type: integer
+      label: 'Movie Node ID'
+    year:
+      type: integer
+      label: 'Year'
+
+# Schema for the configuration files of the movie_manager module.
+movie_manager.settings:
+  type: config_object
+  label: 'movie_manager settings'
+  mapping:
+    budget_amount:
+      type: number
+      label: 'Budget Amount'

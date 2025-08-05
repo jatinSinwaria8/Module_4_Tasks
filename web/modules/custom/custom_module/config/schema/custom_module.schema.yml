@@ -1,0 +1,7 @@
+field.value.custom_module_color:
+  type: mapping
+  label: Default value
+  mapping:
+    value:
+      type: label
+      label: Value
